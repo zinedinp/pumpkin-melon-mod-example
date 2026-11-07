@@ -1,0 +1,6 @@
+id = "hello"
+version = "0.1.0"
+name = "Hello Melon"
+side = "both"
+api = 1
+code = "source"

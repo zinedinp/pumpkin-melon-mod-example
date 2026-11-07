@@ -1,0 +1,14 @@
+[package]
+name = "melon-mod-example"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+description = "Pack a Melon/Pumpkin zip-mod: one command, a list of rustc targets."
+
+[[bin]]
+name = "pack"
+path = "src/main.rs"
+
+[dependencies]
+pumpkin-mod = { path = "../../Pumpkin/Pumpkin/crates/pumpkin-mod" }

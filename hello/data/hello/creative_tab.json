@@ -1,0 +1,9 @@
+{
+  "id": "industrial",
+  "title": "itemGroup.industrial",
+  "icon": "hello:stealframe",
+  "row": "bottom",
+  "column": 5,
+  "aligned_right": true,
+  "items": ["hello:stealframe"]
+}

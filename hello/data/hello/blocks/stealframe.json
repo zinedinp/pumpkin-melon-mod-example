@@ -1,0 +1,8 @@
+{
+  "id": "hello:stealframe",
+  "name": "Stealframe",
+  "hardness": 5.0,
+  "blast_resistance": 6.0,
+  "sound": "metal",
+  "requires_tool": true
+}
