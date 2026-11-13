@@ -11,4 +11,4 @@ name = "pack"
 path = "src/main.rs"
 
 [dependencies]
-pumpkin-mod = { path = "../../Pumpkin/Pumpkin/crates/pumpkin-mod" }
+pumpkin-mod = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main" }
