@@ -5,5 +5,5 @@
   "row": "bottom",
   "column": 5,
   "aligned_right": true,
-  "items": ["hello:stealframe"]
+  "items": ["hello:stealframe", "hello:longsword"]
 }

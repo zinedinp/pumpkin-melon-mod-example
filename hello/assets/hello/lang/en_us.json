@@ -2,5 +2,6 @@
   "mod.hello": "Hello Melon",
   "block.hello.stealframe": "Stealframe",
   "item.hello.stealframe": "Stealframe",
+  "item.hello.longsword": "Longsword",
   "itemGroup.industrial": "Industrial"
 }

@@ -1,0 +1,10 @@
+{
+  "id": "hello:longsword",
+  "durability": 1200,
+  "weapon": { "attack_damage": 9.0, "attack_speed": 1.2 },
+  "two_handed": true,
+  "components": {
+    "minecraft:enchantable": { "value": 14 },
+    "minecraft:repairable": { "items": "minecraft:iron_ingot" }
+  }
+}

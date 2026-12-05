@@ -757,6 +757,7 @@ checksum = "7ebb8d8732c6a6df3d8f032a82911cfc747e00efb95cc46e8d0acd5b5b88570c"
 name = "melon-mod-example"
 version = "0.1.0"
 dependencies = [
+ "pumpkin-data",
  "pumpkin-mod",
  "serde_json",
  "tempfile",
@@ -911,7 +912,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-codecs"
 version = "0.2.2+26.3-26.63"
-source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#91b84a88c7d16105270539d3218834b6bafd124e"
+source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#674d4c4733a6cc4f1df893f931ce359062ff52f2"
 dependencies = [
  "serde_json",
  "tracing",
@@ -920,7 +921,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-data"
 version = "0.2.2+26.3-26.63"
-source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#91b84a88c7d16105270539d3218834b6bafd124e"
+source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#674d4c4733a6cc4f1df893f931ce359062ff52f2"
 dependencies = [
  "crc32c",
  "flate2",
@@ -939,7 +940,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-mod"
 version = "0.3.0+26.3-26.60"
-source = "git+https://github.com/zinedinp/pumpkin-mod?branch=main#ceb82ea2b7755461af5277a1c6c81339e4e1ba0d"
+source = "git+https://github.com/zinedinp/pumpkin-mod?branch=main#4d0b89f1803f8eaa431f2b1a1038a77a997acbbf"
 dependencies = [
  "flate2",
  "hex",
@@ -958,7 +959,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-nbt"
 version = "0.2.2+26.3-26.63"
-source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#91b84a88c7d16105270539d3218834b6bafd124e"
+source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#674d4c4733a6cc4f1df893f931ce359062ff52f2"
 dependencies = [
  "bytes",
  "flate2",
@@ -971,7 +972,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-util"
 version = "0.2.2+26.3-26.63"
-source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#91b84a88c7d16105270539d3218834b6bafd124e"
+source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#674d4c4733a6cc4f1df893f931ce359062ff52f2"
 dependencies = [
  "bytes",
  "colored",
