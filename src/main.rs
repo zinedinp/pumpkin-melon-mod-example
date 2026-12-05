@@ -1,5 +1,6 @@
-//! Pack `hello/` into a zip. Compiles the inner crate for each `--targets`
-//! triple, then zips content + `native/<triple>/` + `wasm/`.
+//! Pack `hello/` into a zip. Builds the targets `melon-mod.toml` lists (or
+//! those of `--targets`), checks the folder against the manifest, then zips
+//! it.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -42,11 +43,23 @@ fn main() -> ExitCode {
             }
         }
     }
-    if targets.is_empty() {
-        targets.extend(["host".to_owned(), "wasm".to_owned()]);
-    }
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("hello");
+    let manifest = match std::fs::read_to_string(root.join("melon-mod.toml"))
+        .map_err(|e| e.to_string())
+        .and_then(|text| pumpkin_mod::Manifest::parse(&text).map_err(|e| e.to_string()))
+    {
+        Ok(manifest) => manifest,
+        Err(error) => {
+            eprintln!("{error}");
+            return ExitCode::FAILURE;
+        }
+    };
 
-    let mut triples = Vec::new();
+    let mut triples = if targets.is_empty() {
+        pumpkin_mod::default_targets(&manifest)
+    } else {
+        Vec::new()
+    };
     for name in &targets {
         match pumpkin_mod::resolve_target(name) {
             Some(triple) => triples.push(triple),
@@ -60,9 +73,12 @@ fn main() -> ExitCode {
         }
     }
 
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("hello");
     println!("packing {} -> {}", root.display(), out.display());
-    println!("targets: {}", triples.join(", "));
+    if triples.is_empty() {
+        println!("targets: none (content and source only)");
+    } else {
+        println!("targets: {}", triples.join(", "));
+    }
     match pumpkin_mod::pack_dir(&root, &out, &triples) {
         Ok(steps) => {
             for step in steps {
@@ -101,13 +117,16 @@ fn print_help() {
         "\
 pack a Melon/Pumpkin zip-mod
 
-  cargo run --release -- --targets host,wasm --out dist/hello.zip
+  cargo run --release -- --targets linux-x64,wasm --out dist/hello.zip
 
 aliases: host, linux-x64, linux-arm64, windows-x64, macos-arm64, macos-x64, wasm
          or a full rustc triple
 
-default targets: host,wasm
+default targets: those melon-mod.toml lists ([provides.native] prebuilt, and
+                 wasm when it has [provides.wasm] modules)
 default output:  dist/hello.zip
+
+a native target must be listed in [provides.native] prebuilt first.
 
 needs rustc 1.99 and `rustup target add` for each rustc triple.
 linux-arm64 from x86_64 uses rust-lld (no_std). windows-x64 from Linux uses mingw.

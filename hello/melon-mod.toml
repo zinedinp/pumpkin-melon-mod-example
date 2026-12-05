@@ -1,6 +1,22 @@
+[mod]
 id = "hello"
 version = "0.1.0"
 name = "Hello Melon"
+description = "An industrial frame block, its creative tab and a native hello."
+authors = ["Zinedin Polic"]
+icon = "icon.png"
 side = "both"
 api = 1
-code = "source"
+source = "https://github.com/zinedinp/pumpkin-melon-mod-example"
+
+[provides]
+assets = true
+datapack = true
+
+# Source in src/, built with rustc on the player's machine. To ship
+# prebuilt libraries as well, list their targets here; `cargo run` builds them.
+[provides.native]
+
+[origin]
+ai = "assisted"
+kind = "original"
