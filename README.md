@@ -51,7 +51,7 @@ Aliases: `host`, `linux-x64`, `linux-arm64`, `windows-x64`, `macos-arm64`, `maco
 
 From Linux, `linux-arm64` links with rust-lld (`no_std` cdylib, no aarch64 sysroot). `windows-x64` builds with mingw and is stored as `native/x86_64-pc-windows-msvc/` so Windows Melon finds it. `macos-*` needs an Apple SDK; pack that target on a Mac. `std` crates on `linux-arm64` need `gcc-aarch64-linux-gnu`.
 
-Copy `dist/hello.zip` into an instance `mods/` folder (Launcher → Mods → Open folder). Play extracts it and builds the host lib from `src/` with rustc (1.97 or newer for API 1) unless a listed prebuilt one fits.
+Copy `dist/hello.zip` into an instance `mods/` folder (Launcher → Mods → Open folder). Play extracts it and builds the host lib from `src/` with rustc (1.100.1 or newer for API 1) unless a listed prebuilt one fits.
 
 ## Zip layout
 

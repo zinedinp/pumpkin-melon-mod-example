@@ -128,7 +128,7 @@ default output:  dist/hello.zip
 
 a native target must be listed in [provides.native] prebuilt first.
 
-needs rustc 1.99 and `rustup target add` for each rustc triple.
+needs rustc 1.100.1 and `rustup target add` for each rustc triple.
 linux-arm64 from x86_64 uses rust-lld (no_std). windows-x64 from Linux uses mingw.
 macos needs a Mac."
     );
