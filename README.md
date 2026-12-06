@@ -2,7 +2,7 @@
 
 # melon-mod-example
 
-Example zip-mod for Melon and Pumpkin: a block, its creative tab and a native hello. One command checks the folder against its `melon-mod.toml` and packs it into a normal `.zip`.
+Example zip-mod for Melon and Pumpkin: a block, a two-handed longsword, their creative tab and a native hello. One command checks the folder against its `melon-mod.toml` and packs it into a normal `.zip`.
 
 Pumpkin is not rebuilt. The native part is a `cdylib` with a C ABI (`pumpkin_mod_abi`, `pumpkin_mod_init`), shipped as source and built by the player's launcher. In-game, factory simulation stays in Pumpkin; this lib only runs at init (and later, events).
 
@@ -77,6 +77,8 @@ hello.zip
 Launcher Play shows extract/rustc times in an overlay. Standalone Pumpkin logs the same milliseconds.
 
 The example registers `hello:stealframe` (industrial scaffold/frame) as a real Block+Item from `data/hello/blocks/stealframe.json` (C ABI `register_block` is a no-op if that JSON already ran). Pack assets live under `assets/hello/` (`blockstates`, `models`, `items`, `lang`, `textures/block/stealframe.png`). The zip owns the Industrial creative tab (`data/hello/creative_tab.json`, title key `itemGroup.industrial` in `assets/hello/lang/*.json`, icon and item `hello:stealframe`) at the operator-tab gap (bottom column 5). Melon's vanilla tab list stays vanilla.
+
+`hello:longsword` (`data/hello/items/longsword.json`) is an item without a block: a weapon with 9 attack damage and 1.2 attacks per second, 1200 durability, enchantable and repaired with iron. It is `two_handed`: held in the main hand, it leaves the off hand unusable (no shield, no eating). Its texture is `textures/item/longsword.png` on vanilla's `item/handheld` model. The [docs](https://github.com/zinedinp/pumpkin-mod/tree/main/docs) explain each field.
 
 ## Block files
 
