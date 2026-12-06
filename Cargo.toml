@@ -4,17 +4,11 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.100.1"
 publish = false
-description = "Pack a Melon/Pumpkin zip-mod: one command, a list of rustc targets."
-
-[[bin]]
-name = "pack"
-path = "src/main.rs"
-
-[dependencies]
-pumpkin-mod = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main" }
+description = "Checks the example mod as Melon and Pumpkin load it; `pumpkin-mod pack` packs it."
 
 [dev-dependencies]
+pumpkin-mod = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main" }
 # The host the items are checked against, as Melon and Pumpkin load them.
 pumpkin-data = { git = "https://github.com/zinedinp/Pumpkin", branch = "mod-zip" }
-serde_json = "1.0.154"
+serde_json = "1.0.156"
 tempfile = { version = "3.27.0", default-features = false }

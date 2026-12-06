@@ -32,9 +32,14 @@ The zip must hold exactly what `[provides]` says; the packer and the game both r
 
 ## One command
 
+The [`pumpkin-mod` tool](https://github.com/zinedinp/pumpkin-mod/blob/main/docs/tool.md) checks and packs it:
+
 ```bash
-cargo run --release
+cargo install --git https://github.com/zinedinp/pumpkin-mod --no-default-features pumpkin-mod
+pumpkin-mod pack
 ```
+
+`cargo test` checks the folder as Melon and Pumpkin load it, items included.
 
 Output: `dist/hello.zip` with content and source. It builds the targets the manifest lists in `[provides.native] prebuilt` (none here) and `wasm` when there are `[provides.wasm]` modules. To ship prebuilt libraries as well, list them first, then pack:
 
@@ -44,7 +49,7 @@ prebuilt = ["linux-x64", "windows-x64"]
 ```
 
 ```bash
-cargo run --release -- --targets linux-x64,windows-x64 --out dist/hello.zip
+pumpkin-mod pack --targets linux-x64,windows-x64 --out dist/hello.zip
 ```
 
 Aliases: `host`, `linux-x64`, `linux-arm64`, `windows-x64`, `macos-arm64`, `macos-x64`, `wasm`, or a full rustc triple.

@@ -14,7 +14,7 @@ assets = true
 datapack = true
 
 # Source in src/, built with rustc on the player's machine. To ship
-# prebuilt libraries as well, list their targets here; `cargo run` builds them.
+# prebuilt libraries as well, list their targets here; `pumpkin-mod pack` builds them.
 [provides.native]
 
 [origin]
